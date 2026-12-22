@@ -128,6 +128,15 @@ export default async function HomePage() {
 
   return (
     <div>
+      <div className="mb-6 flex justify-end">
+        <Link
+          href="/admin"
+          className="inline-flex h-9 items-center rounded-sm border border-[var(--mm-primary)] px-4 text-sm font-medium text-[var(--mm-primary)] transition-colors hover:bg-[var(--mm-primary)] hover:text-[var(--mm-bg)]"
+        >
+          {locale === 'ta' ? 'நிர்வாகம்' : 'Admin'}
+        </Link>
+      </div>
+
       {data.usingSampleFallback && (
         <div className="mb-6 rounded-sm border border-[var(--mm-accent)]/50 bg-[var(--mm-surface-muted)]/60 px-4 py-2 text-center text-xs text-[var(--mm-ink-muted)]">
           {dict.brand.sampleBadge} — {dict.article.sampleNote}
