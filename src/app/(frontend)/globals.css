@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mm-bg: #faf7f2;
+  --mm-surface: #ffffff;
+  --mm-surface-muted: #f2ece2;
+  --mm-ink: #1f1a17;
+  --mm-ink-muted: #5a514b;
+  --mm-rule: #ded5c7;
+  --mm-primary: #7a1e2b;
+  --mm-primary-hover: #5e1520;
+  --mm-accent: #b08a3e;
+  --mm-on-primary: #ffffff;
+}
+
+.dark {
+  --mm-bg: #151211;
+  --mm-surface: #1d1917;
+  --mm-surface-muted: #26201d;
+  --mm-ink: #f3ede4;
+  --mm-ink-muted: #b7aca2;
+  --mm-rule: #38302b;
+  --mm-primary: #d16a79;
+  --mm-primary-hover: #e08290;
+  --mm-accent: #d4b06a;
+  --mm-on-primary: #151211;
+}
+
+@theme inline {
+  --color-bg: var(--mm-bg);
+  --color-surface: var(--mm-surface);
+  --color-surface-muted: var(--mm-surface-muted);
+  --color-ink: var(--mm-ink);
+  --color-ink-muted: var(--mm-ink-muted);
+  --color-rule: var(--mm-rule);
+  --color-primary: var(--mm-primary);
+  --color-primary-hover: var(--mm-primary-hover);
+  --color-accent: var(--mm-accent);
+  --color-on-primary: var(--mm-on-primary);
+  --font-serif-tamil: var(--font-noto-serif-tamil), Georgia, "Times New Roman", serif;
+  --font-sans-tamil: var(--font-mukta-malar), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--mm-bg);
+  color: var(--mm-ink);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--mm-bg);
+  color: var(--mm-ink);
+  font-family: var(--font-sans-tamil);
+  font-size: 18px;
+  line-height: 1.8;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tamil typographic discipline: never force letter-spacing or uppercase on Tamil script */
+:lang(ta),
+:lang(ta) * {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.font-headline {
+  font-family: var(--font-serif-tamil);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.article-prose {
+  font-size: 1.125rem; /* 18px minimum */
+  line-height: 1.85;
+  max-width: 66ch;
+}
+
+@media (min-width: 768px) {
+  .article-prose {
+    font-size: 1.1875rem; /* 19px comfortable desktop reading */
+    line-height: 1.88;
+  }
+}
+
+.article-prose p {
+  margin-bottom: 1.45em;
+}
+
+.article-prose h2 {
+  font-family: var(--font-serif-tamil);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.38;
+  margin-top: 2em;
+  margin-bottom: 0.7em;
+  color: var(--mm-ink);
+}
+
+.article-prose h3 {
+  font-family: var(--font-serif-tamil);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.42;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  color: var(--mm-ink);
+}
+
+.article-prose a {
+  color: var(--mm-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 0 0 1.5em 1.4em;
+}
+
+.article-prose ul {
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li {
+  margin-bottom: 0.5em;
+}
+
+.article-prose blockquote {
+  border-left: 3px solid var(--mm-accent);
+  padding-left: 1.25rem;
+  margin: 1.8em 0;
+  font-family: var(--font-serif-tamil);
+  font-size: 1.2rem;
+  line-height: 1.65;
+  color: var(--mm-ink-muted);
+}
+
+/* Hide scrollbar on horizontal mobile category rail while keeping scrollability */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Crisp focus ring for WCAG 2.2 AA */
+:focus-visible {
+  outline: 2px solid var(--mm-primary);
+  outline-offset: 3px;
+}
